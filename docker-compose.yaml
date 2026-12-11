@@ -1,0 +1,11 @@
+services:
+  asos-scraper:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    environment:
+      - PORT=8000
+      # Not needed: ASOS answers your own connection. To send every request
+      # through a proxy instead:
+      # - ASOS_PROXY=http://user:pass@host:port
